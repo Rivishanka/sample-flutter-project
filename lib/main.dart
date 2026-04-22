@@ -1,8 +1,10 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 
+import 'features/auth/login_screen.dart';
+import 'features/auth/signup_screen.dart';
+import 'features/dashboard/dashboard_screen.dart';
 import 'features/splash/splash_screen.dart';
-import 'routes/app_routes.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -57,7 +59,11 @@ class MyApp extends StatelessWidget {
             colorSchemeSeed: const Color(0xFF4F46E5),
           ),
           home: const SplashScreen(),
-          onGenerateRoute: AppRoutes.onGenerateRoute,
+          routes: <String, WidgetBuilder>{
+            '/login': (_) => const LoginScreen(),
+            '/signup': (_) => const SignupScreen(),
+            '/dashboard': (_) => const DashboardScreen(),
+          },
         );
       },
     );

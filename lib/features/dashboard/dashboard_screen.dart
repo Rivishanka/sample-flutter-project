@@ -5,7 +5,6 @@ import '../../core/constants/app_insets.dart';
 import '../../core/constants/app_strings.dart';
 import '../../core/widgets/custom_app_bar.dart';
 import '../../models/user_model.dart';
-import '../../routes/app_routes.dart';
 import '../auth/auth_controller.dart';
 import 'bottom_nav.dart';
 import 'drawer_widget.dart';
@@ -48,7 +47,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
       await _authController.logout();
       if (!mounted) return;
       Navigator.of(context).pushNamedAndRemoveUntil(
-        AppRoutes.login,
+        '/login',
         (route) => false,
       );
     } catch (e) {

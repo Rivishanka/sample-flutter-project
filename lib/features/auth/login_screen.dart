@@ -3,11 +3,9 @@ import 'package:flutter/material.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_insets.dart';
 import '../../core/constants/app_strings.dart';
-import '../../core/utils/responsive.dart';
 import '../../core/utils/validators.dart';
 import '../../core/widgets/custom_button.dart';
 import '../../core/widgets/custom_text_field.dart';
-import '../../routes/app_routes.dart';
 import 'auth_controller.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -44,7 +42,7 @@ class _LoginScreenState extends State<LoginScreen> {
         password: _passwordController.text,
       );
       if (!mounted) return;
-      Navigator.of(context).pushReplacementNamed(AppRoutes.dashboard);
+      Navigator.of(context).pushReplacementNamed('/dashboard');
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
@@ -57,12 +55,26 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
+    Widget centered(Widget child) {
+      return LayoutBuilder(
+        builder: (context, constraints) {
+          const maxContentWidth = 520.0;
+          final width = constraints.maxWidth;
+          final contentWidth = width > maxContentWidth ? maxContentWidth : width;
+          return Align(
+            alignment: Alignment.topCenter,
+            child: SizedBox(width: contentWidth, child: child),
+          );
+        },
+      );
+    }
+
     return Scaffold(
       backgroundColor: AppColors.background,
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(AppInsets.xl),
-          child: AppResponsive.centered(
+          child: centered(
             Form(
               key: _formKey,
               child: Column(
@@ -129,7 +141,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       TextButton(
                         onPressed: _isLoading
                             ? null
-                            : () => Navigator.of(context).pushNamed(AppRoutes.signup),
+                            : () => Navigator.of(context).pushNamed('/signup'),
                         child: Text(AppStrings.signup),
                       ),
                     ],

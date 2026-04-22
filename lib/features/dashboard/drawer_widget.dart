@@ -17,7 +17,7 @@ class DrawerWidget extends StatelessWidget {
   final VoidCallback onHome;
   final VoidCallback onSettings;
   final VoidCallback onAbout;
-  final VoidCallback onLogout;
+  final Future<void> Function() onLogout;
 
   @override
   Widget build(BuildContext context) {
@@ -68,7 +68,7 @@ class DrawerWidget extends StatelessWidget {
               title: const Text(AppStrings.logout),
               onTap: () async {
                 Navigator.of(context).pop();
-                onLogout();
+                await onLogout();
               },
             ),
           ],

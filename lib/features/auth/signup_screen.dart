@@ -7,7 +7,6 @@ import 'package:image_picker/image_picker.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_insets.dart';
 import '../../core/constants/app_strings.dart';
-import '../../core/utils/responsive.dart';
 import '../../core/utils/validators.dart';
 import '../../core/widgets/custom_app_bar.dart';
 import '../../core/widgets/custom_button.dart';
@@ -112,13 +111,27 @@ class _SignupScreenState extends State<SignupScreen> {
   @override
   Widget build(BuildContext context) {
     final profileImage = _profileImage;
+    Widget centered(Widget child) {
+      return LayoutBuilder(
+        builder: (context, constraints) {
+          const maxContentWidth = 520.0;
+          final width = constraints.maxWidth;
+          final contentWidth = width > maxContentWidth ? maxContentWidth : width;
+          return Align(
+            alignment: Alignment.topCenter,
+            child: SizedBox(width: contentWidth, child: child),
+          );
+        },
+      );
+    }
+
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: const CustomAppBar(title: 'Create account'),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(AppInsets.xl),
-          child: AppResponsive.centered(
+          child: centered(
             Form(
               key: _formKey,
               child: Column(

@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_insets.dart';
 import '../../core/constants/app_strings.dart';
-import '../../routes/app_routes.dart';
 import '../../services/firebase_auth_service.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -41,7 +40,7 @@ class _SplashScreenState extends State<SplashScreen>
       if (!mounted) return;
       final isLoggedIn = _authService.currentUser() != null;
       Navigator.of(context).pushReplacementNamed(
-        isLoggedIn ? AppRoutes.dashboard : AppRoutes.login,
+        isLoggedIn ? '/dashboard' : '/login',
       );
     });
   }

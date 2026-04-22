@@ -9,14 +9,12 @@ class AuthController {
   AuthController({
     FirebaseAuthService? authService,
     FirebaseStorageService? storageService,
-    SecureStorageService? secureStorage,
   })  : _authService = authService ?? FirebaseAuthService(),
         _storageService = storageService ?? FirebaseStorageService(),
-        _secureStorage = secureStorage ?? SecureStorageService();
+        super();
 
   final FirebaseAuthService _authService;
   final FirebaseStorageService _storageService;
-  final SecureStorageService _secureStorage;
 
   static const bool _skipFirebaseAuth =
       bool.fromEnvironment('SKIP_FIREBASE_AUTH', defaultValue: false);
@@ -27,7 +25,7 @@ class AuthController {
   }) async {
     if (_skipFirebaseAuth) {
       await Future<void>.delayed(const Duration(milliseconds: 400));
-      await _secureStorage.saveSession(uid: 'debug_uid', username: username.trim());
+      await Settings.saveSession(uid: 'debug_uid', username: username.trim());
       return;
     }
     final credential = await _authService.loginWithUsername(
@@ -38,7 +36,7 @@ class AuthController {
     if (uid == null) {
       throw Exception('Login failed: missing user.');
     }
-    await _secureStorage.saveSession(uid: uid, username: username.trim());
+    await Settings.saveSession(uid: uid, username: username.trim());
   }
 
   Future<void> signUp({
@@ -93,7 +91,7 @@ class AuthController {
 
   Future<void> logout() async {
     await _authService.logout();
-    await _secureStorage.clearSession();
+    await Settings.clearSession();
   }
 }
 
